@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf8f3;
+  --ink: #1a1a1a;
+  --line: #e7e2d6;
+  --muted: #6b6657;
+  --accent: #b8451f;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle paper texture — adds atmosphere without being noisy */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.5;
+}
+
+* {
+  border-color: var(--line);
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+/* Form primitives — reused across modals + pages */
+.field {
+  @apply w-full bg-white/60 border border-line rounded-md px-3 py-2 text-ink placeholder:text-muted/60
+         focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 bg-ink text-paper rounded-md px-4 py-2 text-sm font-medium
+         hover:bg-accent transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 bg-white border border-line text-ink rounded-md px-4 py-2 text-sm font-medium
+         hover:border-ink transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 bg-white border border-line text-accent rounded-md px-3 py-1.5 text-sm
+         hover:bg-accent hover:text-paper hover:border-accent transition disabled:opacity-50;
+}
+
+.label {
+  @apply block text-xs uppercase tracking-wider text-muted mb-1.5 font-medium;
+}
+
+.card {
+  @apply bg-white/70 border border-line rounded-lg;
+}
+
+.serif {
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
